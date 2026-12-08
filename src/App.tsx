@@ -1,76 +1,41 @@
-function App() {
-    return (
-        <div>
-            <header></header>
-            <main>
-                <section className='flex'>
-                    <div>
-                        <span className='movie-title'>영화 제목 입니다.</span>
-                    </div>
-                    <div>
-                        <span className='badge'></span>
-                        <span className='badge'></span>
-                        <p className='movie-title'>영화 제목 입니다.</p>
-                        <ul>
-                            <li>2026</li>
-                            <li>SF</li>
-                            <li>2시간 8분</li>
-                        </ul>
-                        <p>
-                            감독<span>홍길동</span>
-                        </p>
+import {
+    mainMovie,
+    mainReviews,
+    reviewCount,
+    averageRating,
+    recommendedMovies,
+} from '@/data/movies';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import MovieInfo from '@/components/MovieInfo';
+import Synopsis from '@/components/Synopsis';
+import CastList from '@/components/CastList';
+import ReviewList from '@/components/ReviewList';
+import RecommendedMovies from '@/components/RecommendedMovies';
 
-                        <div className='star-score'>
-                            <div>
-                                ⭐<span>4.3</span>/5
-                            </div>
-                            <div>(리뷰 3개)</div>
-                        </div>
-                    </div>
-                </section>
-                <section>
-                    <p className='sec-tit'>줄거리</p>
-                    <div>
-                        줄거리 입니다. 줄거리 입니다. 줄거리 입니다. 줄거리
-                        입니다. 줄거리 입니다. 줄거리 입니다. 줄거리 입니다.
-                        줄거리 입니다. 줄거리 입니다. 줄거리 입니다. 줄거리
-                        입니다. 줄거리 입니다. 줄거리 입니다. 줄거리 입니다.
-                        줄거리 입니다. 줄거리 입니다. 줄거리 입니다. 줄거리
-                        입니다. 줄거리 입니다. 줄거리 입니다. 줄거리 입니다.
-                        줄거리 입니다. 줄거리 입니다. 줄거리 입니다. 줄거리
-                        입니다. 줄거리 입니다. 줄거리 입니다. 줄거리 입니다.
-                        줄거리 입니다. 줄거리 입니다. 줄거리 입니다. 줄거리
-                        입니다. 줄거리 입니다. 줄거리 입니다. 줄거리 입니다.
-                        줄거리 입니다. 줄거리 입니다. 줄거리 입니다. 줄거리
-                        입니다. 줄거리 입니다.
-                    </div>
-                </section>
-                <section>
-                    <p className='sec-tit'>출연진</p>
-                    <ul>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                    </ul>
-                </section>
-                <section>
-                    <p className='sec-tit'>관객 리뷰</p>
-                    <ul>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                    </ul>
-                </section>
-                <section>
-                    <p className='sec-tit'>함께 보면 좋은 영화</p>
-                    <ul>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                    </ul>
-                </section>
+function App() {
+    if (!mainMovie) return null;
+
+    return (
+        <div className='min-h-screen bg-stone-100 text-gray-200 tracking-tight'>
+            <Header />
+            <main className='px-6 pt-10 pb-20 bg-[#1c2541]'>
+                <div className='mx-auto max-w-5xl'>
+                    {/* 메인 영화 */}
+                    <MovieInfo
+                        movie={mainMovie}
+                        reviewCount={reviewCount}
+                        averageRating={averageRating}
+                    />
+                    <Synopsis movie={mainMovie} />
+                    <CastList movie={mainMovie} />
+                    <ReviewList reviews={mainReviews} />
+
+                    {/* 추천 영화 목록 */}
+                    <RecommendedMovies movies={recommendedMovies} />
+                </div>
             </main>
-            <footer></footer>
+            <Footer />
         </div>
     );
 }
