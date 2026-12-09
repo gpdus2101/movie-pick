@@ -1,4 +1,12 @@
 import {
+    getMainMovie,
+    getRecommendedMovies,
+    getMainReviews,
+    getReviewCount,
+    getAverageRating,
+} from '@/utils/movieUtils';
+
+import {
     mainMovie,
     mainReviews,
     reviewCount,
@@ -12,6 +20,11 @@ import Synopsis from '@/components/Synopsis';
 import CastList from '@/components/CastList';
 import ReviewList from '@/components/ReviewList';
 import RecommendedMovies from '@/components/RecommendedMovies';
+
+// 서버 데이터 요청 성공 후
+// const mainReviews = getMainReviews(reviews, mainMovieId);
+// const reviewCount = getReviewCount(mainReviews);
+// const averageRating = getAverageRating(mainReviews);
 
 function App() {
     if (!mainMovie) return null;

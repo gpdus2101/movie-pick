@@ -1,5 +1,4 @@
 import type { Movie } from '@/types';
-import noProfile from '@/assets/no-profile.png';
 
 interface CastListProps {
     movie: Movie;
@@ -18,7 +17,10 @@ export default function CastList({ movie }: CastListProps) {
                             <div className='w-full h-40'>
                                 <img
                                     className='w-full h-full object-cover'
-                                    src={item.profileImage || noProfile}
+                                    src={
+                                        item.profileImage ||
+                                        '/public/no-profile.png'
+                                    }
                                     alt={item.name}
                                 />
                             </div>
