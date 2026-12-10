@@ -2,7 +2,7 @@
 export type LoadStatus = 'loading' | 'success' | 'error';
 
 // 현재 보이는 화면
-export type viewMode = 'list' | 'detail';
+export type ViewMode = 'list' | 'detail';
 
 // 영화 장르
 export type Genre =

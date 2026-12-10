@@ -1,4 +1,4 @@
-import type { Movie } from '@/types';
+import type { Movie } from '@/lib/types';
 
 interface MovieInfoProps {
     movie: Movie;
@@ -68,6 +68,7 @@ export default function MovieInfo({
                         </div>
                         <div>(리뷰 {reviewCount}개)</div>
                     </div>
+                    {/* TODO: 찜 toggle 버튼 */}
                 </div>
             </div>
         </section>

@@ -1,4 +1,4 @@
-import type { Movie } from '@/types';
+import type { Movie } from '@/lib/types';
 
 interface CastListProps {
     movie: Movie;
@@ -13,7 +13,7 @@ export default function CastList({ movie }: CastListProps) {
                     <>
                         <li
                             key={item.id}
-                            className='hidden sm:flex shrink-0 w-43 flex-col bg-slate-700 pb-3 rounded-2xl overflow-hidden shadow-lg cursor-pointer hover:bg-slate-600'>
+                            className='hidden sm:flex shrink-0 w-43 flex-col bg-slate-700 pb-3 rounded-2xl overflow-hidden shadow-lg cursor-pointer transition duration-300 ease-in-out hover:bg-slate-600'>
                             <div className='w-full h-40'>
                                 <img
                                     className='w-full h-full object-cover'
@@ -37,7 +37,10 @@ export default function CastList({ movie }: CastListProps) {
                             <div className='w-25 h-25 rounded-full overflow-hidden mb-2'>
                                 <img
                                     className='w-full h-full object-cover'
-                                    src={item.profileImage || noProfile}
+                                    src={
+                                        item.profileImage ||
+                                        '/public/no-profile.png'
+                                    }
                                     alt={item.name}
                                 />
                             </div>

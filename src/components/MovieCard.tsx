@@ -1,23 +1,59 @@
-import type { Movie } from '@/types';
+import type { Movie, ViewMode } from '@/lib/types';
 
-interface MovieCardProps {
-    movie: Movie;
-}
+type MovieCardProps =
+    | {
+          movie: Movie;
+          viewMode: 'list';
+          averageRating: number;
+          reviewCount: number;
+      }
+    | {
+          movie: Movie;
+          viewMode: 'detail';
+          averageRating?: never;
+          reviewCount?: never;
+      };
 
-export default function MovieCard({ movie }: MovieCardProps) {
+export default function MovieCard({
+    movie,
+    viewMode,
+    averageRating,
+    reviewCount,
+}: MovieCardProps) {
+    const cardLayoutClass =
+        viewMode === 'list'
+            ? 'sm:flex-[0_0_calc((100%-1.5rem)/2)] lg:flex-[0_0_calc((100%-4.5rem)/4)]'
+            : 'sm:flex-[0_0_calc((100%-3rem)/3)]';
+
     return (
         <li
-            className='group sm:flex-[0_0_calc((100%-3rem)/3)] rounded-2xl overflow-hidden shadow-lg bg-cover bg-center cursor-pointer'
+            className={`group ${cardLayoutClass} rounded-2xl overflow-hidden shadow-lg bg-cover bg-center cursor-pointer`}
             style={{ backgroundImage: `url(${movie.poster})` }}>
             <div className='bg-slate-700/95 px-5 py-4 mt-40 sm:mt-35 group-hover:bg-slate-600/95'>
                 <p>{movie.title}</p>
-                <span className="text-gray-400 inline-flex movies-center after:content-[''] after:bg-gray-400 after:w-0.5 after:h-0.5 after:rounded-full after:mx-1">
-                    {movie.genre}
-                </span>
-                <span className='text-gray-400'>
-                    {Math.round(movie.runningTime / 60)}시간{' '}
-                    {Math.round(movie.runningTime % 60)}분
-                </span>
+                <div>
+                    <span className="text-gray-400 inline-flex movies-center after:content-[''] after:bg-gray-400 after:w-0.5 after:h-0.5 after:rounded-full after:mx-1">
+                        {movie.genre}
+                    </span>
+                    <span className='text-gray-400'>
+                        {Math.round(movie.runningTime / 60)}시간{' '}
+                        {Math.round(movie.runningTime % 60)}분
+                    </span>
+                </div>
+                {viewMode === 'list' && (
+                    <div className='flex justify-between mt-5'>
+                        <div className='flex items-center'>
+                            <span className='mr-1'>⭐</span>
+                            <span className='text-amber-300 font-semibold'>
+                                {reviewCount !== 0
+                                    ? averageRating.toFixed(1)
+                                    : '리뷰 없음'}
+                            </span>
+                        </div>
+                        {/* TODO: 찜 */}
+                        <span>❤️</span>
+                    </div>
+                )}
             </div>
         </li>
     );

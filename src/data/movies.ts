@@ -1,4 +1,4 @@
-import type { Movie, Review } from '@/types';
+import type { Movie, Review } from '@/lib/types';
 
 // 영화 4편 → server/api/movies.json으로 이관
 export const movies: Movie[] = [

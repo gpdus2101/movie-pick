@@ -1,51 +1,68 @@
-import {
-    getMainMovie,
-    getRecommendedMovies,
-    getMainReviews,
-    getReviewCount,
-    getAverageRating,
-} from '@/utils/movieUtils';
-
-import {
-    mainMovie,
-    mainReviews,
-    reviewCount,
-    averageRating,
-    recommendedMovies,
-} from '@/data/movies';
+import { useState } from 'react';
+import type { ViewMode } from '@/lib/types';
+// Component
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import MovieInfo from '@/components/MovieInfo';
-import Synopsis from '@/components/Synopsis';
-import CastList from '@/components/CastList';
-import ReviewList from '@/components/ReviewList';
-import RecommendedMovies from '@/components/RecommendedMovies';
-
-// 서버 데이터 요청 성공 후
-// const mainReviews = getMainReviews(reviews, mainMovieId);
-// const reviewCount = getReviewCount(mainReviews);
-// const averageRating = getAverageRating(mainReviews);
+import MovieListPage from '@/pages/MovieListPage';
+import MovieDetailPage from '@/pages/MovieDetailPage';
+// Custom Hook
+import { useMoviesAndReviews } from '@/hooks/useMoviesAndReviews';
 
 function App() {
-    if (!mainMovie) return null;
+    const {
+        movies,
+        reviews,
+        selectedMovieId,
+        setSelectedMovieId,
+        status,
+        selectedMovie,
+        selectedMovieReviews,
+        reviewCount,
+        averageRating,
+        recommendedMovies,
+    } = useMoviesAndReviews();
+    const [viewMode, setViewMode] = useState<ViewMode>('list');
 
     return (
-        <div className='min-h-screen bg-stone-100 text-gray-200 tracking-tight'>
+        <div className='flex flex-col min-h-screen bg-stone-100 text-gray-200 tracking-tight'>
             <Header />
-            <main className='px-6 pt-10 pb-20 bg-[#1c2541]'>
+            <main className='flex-1 px-6 pt-10 pb-20 bg-[#1c2541]'>
                 <div className='mx-auto max-w-5xl'>
-                    {/* 메인 영화 */}
-                    <MovieInfo
-                        movie={mainMovie}
-                        reviewCount={reviewCount}
-                        averageRating={averageRating}
-                    />
-                    <Synopsis movie={mainMovie} />
-                    <CastList movie={mainMovie} />
-                    <ReviewList reviews={mainReviews} />
-
-                    {/* 추천 영화 목록 */}
-                    <RecommendedMovies movies={recommendedMovies} />
+                    {viewMode === 'list' ? (
+                        <>
+                            {/* 메인 페이지 */}
+                            {status === 'loading' ? (
+                                <div>불러오는 중...</div>
+                            ) : status === 'error' ? (
+                                <div>
+                                    영화를 불러오지 못했습니다
+                                    <div className='button'>다시 시도</div>
+                                </div>
+                            ) : movies ? (
+                                <MovieListPage
+                                    movies={movies}
+                                    reviews={reviews}
+                                />
+                            ) : (
+                                <div>리스트가 없습니다.</div>
+                            )}
+                        </>
+                    ) : (
+                        <>
+                            {/* 상세 페이지 */}
+                            {selectedMovie ? (
+                                <MovieDetailPage
+                                    selectedMovie={selectedMovie}
+                                    reviewCount={reviewCount}
+                                    averageRating={averageRating}
+                                    selectedMovieReviews={selectedMovieReviews}
+                                    recommendedMovies={recommendedMovies}
+                                />
+                            ) : (
+                                <div>선택한 영화를 찾을 수 없습니다.</div>
+                            )}
+                        </>
+                    )}
                 </div>
             </main>
             <Footer />

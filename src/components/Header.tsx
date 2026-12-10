@@ -8,13 +8,12 @@ export default function Header() {
                 <nav>
                     <ul className='flex items-center gap-2'>
                         <li>
-                            <a href='#movieInfo'>소개</a>
+                            {/* TODO */}
+                            목록
                         </li>
                         <li>
-                            <a href='#castList'>출연진</a>
-                        </li>
-                        <li>
-                            <a href='#reviews'>리뷰</a>
+                            {/* TODO */}
+                            찜(2)
                         </li>
                     </ul>
                 </nav>

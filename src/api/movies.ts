@@ -1,4 +1,4 @@
-import type { Movie, Review } from '@/types';
+import type { Movie, Review } from '@/lib/types';
 
 interface MovieResponse {
     movies: Movie[];
