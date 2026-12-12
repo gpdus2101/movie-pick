@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import type { LoadStatus, Movie, Review } from '@/lib/types';
 import { fetchMovies } from '@/api/movies';
 import { calAverageRating } from '@/utils/calAverageRating';
+import { MOVIE_LIKED } from '@/lib/constants';
 
 export type MoviesAndReviewsReturn = {
     movies: Movie[];

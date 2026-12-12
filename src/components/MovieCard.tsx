@@ -1,4 +1,4 @@
-import type { Movie, ViewMode } from '@/lib/types';
+import type { Movie } from '@/lib/types';
 
 type MovieCardProps =
     | {
@@ -6,12 +6,20 @@ type MovieCardProps =
           viewMode: 'list';
           averageRating: number;
           reviewCount: number;
+          onGo: (id: number) => void;
+          likedIds: string[];
+          isLiked: boolean;
+          toggleLiked: (id: number) => void;
       }
     | {
           movie: Movie;
           viewMode: 'detail';
           averageRating?: never;
           reviewCount?: never;
+          onGo?: never;
+          likedIds?: never;
+          isLiked?: never;
+          toggleLiked?: never;
       };
 
 export default function MovieCard({
@@ -19,6 +27,10 @@ export default function MovieCard({
     viewMode,
     averageRating,
     reviewCount,
+    onGo,
+    likedIds,
+    isLiked,
+    toggleLiked,
 }: MovieCardProps) {
     const cardLayoutClass =
         viewMode === 'list'
@@ -28,7 +40,8 @@ export default function MovieCard({
     return (
         <li
             className={`group ${cardLayoutClass} rounded-2xl overflow-hidden shadow-lg bg-cover bg-center cursor-pointer`}
-            style={{ backgroundImage: `url(${movie.poster})` }}>
+            style={{ backgroundImage: `url(${movie.poster})` }}
+            onClick={viewMode === 'list' ? () => onGo(movie.id) : undefined}>
             <div className='bg-slate-700/95 px-5 py-4 mt-40 sm:mt-35 group-hover:bg-slate-600/95'>
                 <p>{movie.title}</p>
                 <div>
@@ -50,8 +63,13 @@ export default function MovieCard({
                                     : '리뷰 없음'}
                             </span>
                         </div>
-                        {/* TODO: 찜 */}
-                        <span>❤️</span>
+                        <span
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                toggleLiked(movie.id);
+                            }}>
+                            {isLiked ? '❤️' : '🩶'}
+                        </span>
                     </div>
                 )}
             </div>

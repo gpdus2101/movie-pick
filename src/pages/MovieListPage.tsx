@@ -6,9 +6,18 @@ import { calAverageRating } from '@/utils/calAverageRating';
 type MovieListPageProps = {
     movies: Movie[];
     reviews: Review[];
+    onGo: (id: number) => void;
+    likedIds: string[];
+    toggleLiked: (id: number) => void;
 };
 
-function MovieListPage({ movies, reviews }: MovieListPageProps) {
+function MovieListPage({
+    movies,
+    reviews,
+    onGo,
+    likedIds,
+    toggleLiked,
+}: MovieListPageProps) {
     const [inputQuery, setInputQuery] = useState('');
     const [genreQuery, setGenreQuery] = useState('전체');
     const genreTabs = [
@@ -36,31 +45,33 @@ function MovieListPage({ movies, reviews }: MovieListPageProps) {
 
     return (
         <section>
-            <div className='flex flex-col gap-3 mb-8'>
+            <div className='flex flex-col gap-3 mb-5'>
                 <input
                     type='text'
-                    className='w-100 border rounded-xl border-slate-500 bg-slate-700 p-3'
+                    className='w-full sm:w-100 border rounded-xl border-slate-500 bg-slate-700 p-3'
                     placeholder='🔎 영화 제목 검색'
                     value={inputQuery}
                     onChange={(e) => setInputQuery(e.target.value)}
                 />
 
-                <ul className='flex items-center gap-3'>
-                    {genreTabs.map((tab) => (
-                        <li
-                            className={`border px-3 py-1 rounded-2xl cursor-pointer transition duration-300 ease-in-out
+                <div className='w-full max-w-full overflow-x-auto overflow-y-hidden pb-2 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-slate-900/10'>
+                    <ul className='flex w-max min-w-full items-center gap-2 sm:gap-3'>
+                        {genreTabs.map((tab) => (
+                            <li
+                                className={`shrink-0 border px-3 py-1 rounded-2xl cursor-pointer transition duration-300 ease-in-out
                             ${
                                 genreQuery === tab
                                     ? 'bg-(--color-400) border-(--color-400) text-stone-800 font-semibold'
-                                    : 'border-slate-500 hover:bg-(--color-400) hover:border-(--color-400) hover:text-stone-800 hover:font-semibold'
+                                    : 'border-slate-500 hover:bg-(--color-400) hover:border-(--color-400) hover:text-stone-800 hover:font-semibold text-sm sm:text-base'
                             }`}
-                            onClick={() => {
-                                setGenreQuery(tab);
-                            }}>
-                            {tab}
-                        </li>
-                    ))}
-                </ul>
+                                onClick={() => {
+                                    setGenreQuery(tab);
+                                }}>
+                                {tab}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
 
             <ul className='flex flex-wrap flex-col sm:flex-row gap-4 sm:gap-6'>
@@ -76,6 +87,9 @@ function MovieListPage({ movies, reviews }: MovieListPageProps) {
                     // 평균 평점 계산
                     const averageRating = calAverageRating(movieReviews);
 
+                    // 찜 여부
+                    const isLiked = likedIds.includes(item.id);
+
                     return (
                         <MovieCard
                             key={item.id}
@@ -83,6 +97,10 @@ function MovieListPage({ movies, reviews }: MovieListPageProps) {
                             viewMode='list'
                             averageRating={averageRating}
                             reviewCount={reviewCount}
+                            onGo={onGo}
+                            likedIds={likedIds}
+                            isLiked={isLiked}
+                            toggleLiked={toggleLiked}
                         />
                     );
                 })}

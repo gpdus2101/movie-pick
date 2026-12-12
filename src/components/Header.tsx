@@ -1,4 +1,8 @@
-export default function Header() {
+type HeaderProps = {
+    onGo: () => void;
+    likedIds: string[];
+};
+export default function Header({ onGo, likedIds }: HeaderProps) {
     return (
         <header className='px-6 py-5 bg-[#0B132B] text-[rgba(255,255,255,0.8)]'>
             <div className='mx-auto max-w-5xl flex items-center justify-between'>
@@ -7,14 +11,8 @@ export default function Header() {
                 </h1>
                 <nav>
                     <ul className='flex items-center gap-2'>
-                        <li>
-                            {/* TODO */}
-                            목록
-                        </li>
-                        <li>
-                            {/* TODO */}
-                            찜(2)
-                        </li>
+                        <li onClick={() => onGo()}>목록</li>
+                        <li>찜({likedIds.length})</li>
                     </ul>
                 </nav>
             </div>

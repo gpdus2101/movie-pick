@@ -4,12 +4,16 @@ interface MovieInfoProps {
     movie: Movie;
     reviewCount: number;
     averageRating: number;
+    isLiked: boolean;
+    toggleLiked: (id: number) => void;
 }
 
 export default function MovieInfo({
     movie,
     reviewCount,
     averageRating,
+    isLiked,
+    toggleLiked,
 }: MovieInfoProps) {
     return (
         <section
@@ -68,7 +72,16 @@ export default function MovieInfo({
                         </div>
                         <div>(리뷰 {reviewCount}개)</div>
                     </div>
-                    {/* TODO: 찜 toggle 버튼 */}
+                    <button
+                        type='button'
+                        className={`border px-6 py-3 text-lg rounded-xl mt-5 cursor-pointer transition duration-300 ease-in-out ${
+                            isLiked
+                                ? 'border-red-600 bg-red-900 hover:bg-red-700'
+                                : 'border-slate-500 bg-slate-800 hover:bg-slate-700'
+                        }`}
+                        onClick={() => toggleLiked(movie.id)}>
+                        ❤️ 찜 {isLiked ? '해제' : '하기'}
+                    </button>
                 </div>
             </div>
         </section>
