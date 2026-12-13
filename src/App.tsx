@@ -5,6 +5,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MovieListPage from '@/pages/MovieListPage';
 import MovieDetailPage from '@/pages/MovieDetailPage';
+import StatusMessage from '@/components/StatusMessage';
+import MovieListSkeleton from '@/components/MovieListSkeleton';
 // Custom Hook
 import { useMoviesAndReviews } from '@/hooks/useMoviesAndReviews';
 import { MOVIE_LIKED } from '@/lib/constants';
@@ -20,6 +22,7 @@ function App() {
         reviewCount,
         averageRating,
         recommendedMovies,
+        retry,
     } = useMoviesAndReviews();
     const [viewMode, setViewMode] = useState<ViewMode>('list');
     const [likedIds, setLikedIds] = useState<number[]>([]);
@@ -78,15 +81,30 @@ function App() {
                         <>
                             {/* 메인 페이지 */}
                             {status === 'loading' ? (
-                                <div>불러오는 중...</div>
+                                <MovieListSkeleton />
                             ) : status === 'error' ? (
-                                <div>
-                                    영화를 불러오지 못했습니다
-                                    <div className='button'>다시 시도</div>
-                                </div>
+                                <StatusMessage
+                                    type='error'
+                                    title='영화를 불러오지 못했습니다'
+                                    description='네트워크 상태를 확인한 뒤 다시 시도해 주세요.'
+                                    actionLabel='다시 시도'
+                                    onAction={retry}
+                                />
+                            ) : movies.length === 0 ? (
+                                <StatusMessage
+                                    type='empty'
+                                    title='등록된 영화가 없습니다'
+                                    description='새로운 영화가 곧 업데이트될 예정이에요.'
+                                />
                             ) : showLikedOnly && visibleMovies.length === 0 ? (
-                                <div>찜한 영화가 없습니다.</div>
-                            ) : movies ? (
+                                <StatusMessage
+                                    type='liked'
+                                    title='찜한 영화가 없습니다'
+                                    description='마음에 드는 영화의 하트를 눌러 찜해 보세요.'
+                                    actionLabel='영화 둘러보기'
+                                    onAction={() => goToList(false)}
+                                />
+                            ) : (
                                 <MovieListPage
                                     movies={visibleMovies}
                                     reviews={reviews}
@@ -97,8 +115,6 @@ function App() {
                                     likedIds={likedIds}
                                     toggleLiked={toggleLiked}
                                 />
-                            ) : (
-                                <div>리스트가 없습니다.</div>
                             )}
                         </>
                     ) : (
@@ -116,7 +132,13 @@ function App() {
                                     toggleLiked={toggleLiked}
                                 />
                             ) : (
-                                <div>선택한 영화를 찾을 수 없습니다.</div>
+                                <StatusMessage
+                                    type='notFound'
+                                    title='선택한 영화를 찾을 수 없습니다'
+                                    description='삭제되었거나 존재하지 않는 영화예요.'
+                                    actionLabel='목록으로 돌아가기'
+                                    onAction={() => goToList(showLikedOnly)}
+                                />
                             )}
                         </>
                     )}

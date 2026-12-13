@@ -14,6 +14,7 @@ export type MoviesAndReviewsReturn = {
     reviewCount: number;
     averageRating: number;
     recommendedMovies: Movie[];
+    retry: () => void;
 };
 
 const recommendedMovieIds = [2, 3, 4];
@@ -23,6 +24,8 @@ export function useMoviesAndReviews(): MoviesAndReviewsReturn {
     const [reviews, setReviews] = useState<Review[]>([]);
     const [selectedMovieId, setSelectedMovieId] = useState<number | null>(1);
     const [status, setStatus] = useState<LoadStatus>('loading');
+    // 값이 바뀌면 영화 데이터를 다시 불러옴
+    const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
         async function load() {
@@ -39,7 +42,13 @@ export function useMoviesAndReviews(): MoviesAndReviewsReturn {
             }
         }
         load();
-    }, []);
+    }, [reloadKey]);
+
+    // 다시 시도
+    const retry = () => {
+        setStatus('loading');
+        setReloadKey((key) => key + 1);
+    };
 
     // 선택한 영화
     const selectedMovie = movies.find((movie) => movie.id === selectedMovieId);
@@ -71,5 +80,6 @@ export function useMoviesAndReviews(): MoviesAndReviewsReturn {
         reviewCount,
         averageRating,
         recommendedMovies,
+        retry,
     };
 }
