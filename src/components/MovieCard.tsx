@@ -1,6 +1,7 @@
 import type { Movie } from '@/lib/types';
 import StarIcon from '@/components/StarIcon';
 import HeartIcon from '@/components/HeartIcon';
+import PosterImage from '@/components/PosterImage';
 
 type MovieCardProps =
     | {
@@ -38,10 +39,14 @@ export default function MovieCard({
 
     return (
         <li
-            className={`group ${cardLayoutClass} rounded-2xl overflow-hidden shadow-lg bg-cover bg-center cursor-pointer`}
-            style={{ backgroundImage: `url(${movie.poster})` }}
+            className={`group ${cardLayoutClass} rounded-2xl overflow-hidden shadow-lg cursor-pointer`}
             onClick={() => onGo(movie.id)}>
-            <div className='bg-slate-700/95 px-5 py-4 mt-40 sm:mt-35 group-hover:bg-slate-600/95'>
+            <PosterImage
+                className='w-full h-40 sm:h-35'
+                src={movie.poster}
+                alt={movie.title}
+            />
+            <div className='bg-slate-700/95 px-5 py-4 group-hover:bg-slate-600/95'>
                 <p>{movie.title}</p>
                 <div>
                     <span className="text-gray-400 inline-flex movies-center after:content-[''] after:bg-gray-400 after:w-0.5 after:h-0.5 after:rounded-full after:mx-1">

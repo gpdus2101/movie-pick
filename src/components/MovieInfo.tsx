@@ -1,6 +1,7 @@
 import type { Movie } from '@/lib/types';
 import StarIcon from '@/components/StarIcon';
 import HeartIcon from '@/components/HeartIcon';
+import PosterImage from '@/components/PosterImage';
 
 interface MovieInfoProps {
     movie: Movie;
@@ -22,8 +23,8 @@ export default function MovieInfo({
             id='movieInfo'
             className='flex flex-col sm:flex-row sm:items-center gap-10'>
             <div className='w-60 h-80 rounded-xl overflow-hidden shadow-2xl mx-auto sm:mx-0'>
-                <img
-                    className='w-full h-full object-cover'
+                <PosterImage
+                    className='w-full h-full'
                     src={movie.poster}
                     alt={movie.title}
                 />
