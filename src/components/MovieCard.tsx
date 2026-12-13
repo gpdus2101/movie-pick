@@ -1,4 +1,6 @@
 import type { Movie } from '@/lib/types';
+import StarIcon from '@/components/StarIcon';
+import HeartIcon from '@/components/HeartIcon';
 
 type MovieCardProps =
     | {
@@ -53,20 +55,25 @@ export default function MovieCard({
                 {viewMode === 'list' && (
                     <div className='flex justify-between mt-5'>
                         <div className='flex items-center'>
-                            <span className='mr-1'>⭐</span>
+                            <span className='mr-1'>
+                                <StarIcon />
+                            </span>
                             <span className='text-amber-300 font-semibold'>
                                 {reviewCount !== 0
                                     ? averageRating.toFixed(1)
                                     : '리뷰 없음'}
                             </span>
                         </div>
-                        <span
+                        <button
+                            type='button'
+                            className='cursor-pointer transition duration-300 ease-in-out hover:scale-110'
+                            aria-label={isLiked ? '찜 해제' : '찜 하기'}
                             onClick={(e) => {
                                 e.stopPropagation();
                                 toggleLiked(movie.id);
                             }}>
-                            {isLiked ? '❤️' : '🩶'}
-                        </span>
+                            <HeartIcon filled={isLiked} />
+                        </button>
                     </div>
                 )}
             </div>

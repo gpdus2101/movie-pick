@@ -30,7 +30,7 @@ export default function Header({
                             className={`${menuClass} ${showLikedOnly ? 'text-(--color-400)' : ''}`}
                             onClick={onGoLiked}>
                             찜
-                            <span className='px-2 py-0.5 bg-red-800 rounded-[10px] ml-1 text-xs'>
+                            <span className='px-2 py-0.5 bg-red-800 rounded-[10px] ml-1 text-xs text-white'>
                                 {likedCount}
                             </span>
                         </li>

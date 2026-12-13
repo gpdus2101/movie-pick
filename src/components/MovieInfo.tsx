@@ -1,4 +1,6 @@
 import type { Movie } from '@/lib/types';
+import StarIcon from '@/components/StarIcon';
+import HeartIcon from '@/components/HeartIcon';
 
 interface MovieInfoProps {
     movie: Movie;
@@ -65,7 +67,9 @@ export default function MovieInfo({
                     </div>
                     <div className='flex items-center gap-1'>
                         <div className='flex items-center'>
-                            <span className='mr-1'>⭐</span>
+                            <span className='mr-1'>
+                                <StarIcon size={18} />
+                            </span>
                             <span>{averageRating.toFixed(1)}</span>
                             <span className='mx-0.5'>/</span>
                             <span>5</span>
@@ -74,13 +78,14 @@ export default function MovieInfo({
                     </div>
                     <button
                         type='button'
-                        className={`border px-6 py-3 text-lg rounded-xl mt-5 cursor-pointer transition duration-300 ease-in-out ${
+                        className={`flex items-center justify-center gap-2 border px-6 py-3 text-lg rounded-xl mt-5 cursor-pointer transition duration-300 ease-in-out ${
                             isLiked
                                 ? 'border-red-600 bg-red-900 hover:bg-red-700'
                                 : 'border-slate-500 bg-slate-800 hover:bg-slate-700'
                         }`}
                         onClick={() => toggleLiked(movie.id)}>
-                        ❤️ 찜 {isLiked ? '해제' : '하기'}
+                        <HeartIcon filled={isLiked} />
+                        찜 {isLiked ? '해제' : '하기'}
                     </button>
                 </div>
             </div>
