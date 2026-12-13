@@ -13,7 +13,6 @@ function App() {
     const {
         movies,
         reviews,
-        selectedMovieId,
         setSelectedMovieId,
         status,
         selectedMovie,
@@ -24,6 +23,20 @@ function App() {
     } = useMoviesAndReviews();
     const [viewMode, setViewMode] = useState<ViewMode>('list');
     const [likedIds, setLikedIds] = useState<number[]>([]);
+    const [showLikedOnly, setShowLikedOnly] = useState(false);
+
+    // 찜 목록 보기일 때는 찜한 영화만 보여줌
+    const visibleMovies = showLikedOnly
+        ? movies.filter((movie) => likedIds.includes(movie.id))
+        : movies;
+
+    // 목록 페이지로 이동 (likedOnly: 찜한 영화만 볼지 여부)
+    const goToList = (likedOnly: boolean) => {
+        setSelectedMovieId(null);
+        setViewMode('list');
+        setShowLikedOnly(likedOnly);
+    };
+
     const toggleLiked = (id: number) => {
         if (likedIds.includes(id)) {
             // 찜 해제
@@ -54,11 +67,10 @@ function App() {
     return (
         <div className='flex flex-col min-h-screen bg-stone-100 text-gray-200 tracking-tight'>
             <Header
-                onGo={() => {
-                    setSelectedMovieId(null);
-                    setViewMode('list');
-                }}
-                likedIds={likedIds}
+                onGo={() => goToList(false)}
+                onGoLiked={() => goToList(true)}
+                likedCount={likedIds.length}
+                showLikedOnly={viewMode === 'list' && showLikedOnly}
             />
             <main className='flex-1 px-6 pt-10 pb-20 bg-[#1c2541]'>
                 <div className='mx-auto max-w-5xl'>
@@ -72,9 +84,11 @@ function App() {
                                     영화를 불러오지 못했습니다
                                     <div className='button'>다시 시도</div>
                                 </div>
+                            ) : showLikedOnly && visibleMovies.length === 0 ? (
+                                <div>찜한 영화가 없습니다.</div>
                             ) : movies ? (
                                 <MovieListPage
-                                    movies={movies}
+                                    movies={visibleMovies}
                                     reviews={reviews}
                                     onGo={(id) => {
                                         setSelectedMovieId(id);
@@ -97,10 +111,7 @@ function App() {
                                     averageRating={averageRating}
                                     selectedMovieReviews={selectedMovieReviews}
                                     recommendedMovies={recommendedMovies}
-                                    onGo={() => {
-                                        setSelectedMovieId(null);
-                                        setViewMode('list');
-                                    }}
+                                    onGo={() => goToList(showLikedOnly)}
                                     likedIds={likedIds}
                                     toggleLiked={toggleLiked}
                                 />

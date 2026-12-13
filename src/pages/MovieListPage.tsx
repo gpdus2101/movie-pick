@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Movie, Review } from '@/lib/types';
 import MovieCard from '@/components/MovieCard';
 import { calAverageRating } from '@/utils/calAverageRating';
@@ -7,7 +7,7 @@ type MovieListPageProps = {
     movies: Movie[];
     reviews: Review[];
     onGo: (id: number) => void;
-    likedIds: string[];
+    likedIds: number[];
     toggleLiked: (id: number) => void;
 };
 
@@ -98,7 +98,6 @@ function MovieListPage({
                             averageRating={averageRating}
                             reviewCount={reviewCount}
                             onGo={onGo}
-                            likedIds={likedIds}
                             isLiked={isLiked}
                             toggleLiked={toggleLiked}
                         />

@@ -7,7 +7,6 @@ type MovieCardProps =
           averageRating: number;
           reviewCount: number;
           onGo: (id: number) => void;
-          likedIds: string[];
           isLiked: boolean;
           toggleLiked: (id: number) => void;
       }
@@ -17,7 +16,6 @@ type MovieCardProps =
           averageRating?: never;
           reviewCount?: never;
           onGo?: never;
-          likedIds?: never;
           isLiked?: never;
           toggleLiked?: never;
       };
@@ -28,7 +26,6 @@ export default function MovieCard({
     averageRating,
     reviewCount,
     onGo,
-    likedIds,
     isLiked,
     toggleLiked,
 }: MovieCardProps) {

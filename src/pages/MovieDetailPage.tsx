@@ -12,7 +12,7 @@ type MovieDetailPageProps = {
     selectedMovieReviews: Review[];
     recommendedMovies: Movie[];
     onGo: () => void;
-    likedIds: string[];
+    likedIds: number[];
     toggleLiked: (id: number) => void;
 };
 
