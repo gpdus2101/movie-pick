@@ -17,7 +17,7 @@ type MovieCardProps =
           viewMode: 'detail';
           averageRating?: never;
           reviewCount?: never;
-          onGo?: never;
+          onGo: (id: number) => void;
           isLiked?: never;
           toggleLiked?: never;
       };
@@ -40,7 +40,7 @@ export default function MovieCard({
         <li
             className={`group ${cardLayoutClass} rounded-2xl overflow-hidden shadow-lg bg-cover bg-center cursor-pointer`}
             style={{ backgroundImage: `url(${movie.poster})` }}
-            onClick={viewMode === 'list' ? () => onGo(movie.id) : undefined}>
+            onClick={() => onGo(movie.id)}>
             <div className='bg-slate-700/95 px-5 py-4 mt-40 sm:mt-35 group-hover:bg-slate-600/95'>
                 <p>{movie.title}</p>
                 <div>

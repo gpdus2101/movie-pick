@@ -40,6 +40,13 @@ function App() {
         setShowLikedOnly(likedOnly);
     };
 
+    // 상세 페이지로 이동
+    const goToDetail = (id: number) => {
+        setSelectedMovieId(id);
+        setViewMode('detail');
+        window.scrollTo({ top: 0 }); // 새 영화 상세는 맨 위부터 보이도록
+    };
+
     const toggleLiked = (id: number) => {
         if (likedIds.includes(id)) {
             // 찜 해제
@@ -108,10 +115,7 @@ function App() {
                                 <MovieListPage
                                     movies={visibleMovies}
                                     reviews={reviews}
-                                    onGo={(id) => {
-                                        setSelectedMovieId(id);
-                                        setViewMode('detail');
-                                    }}
+                                    onGo={goToDetail}
                                     likedIds={likedIds}
                                     toggleLiked={toggleLiked}
                                 />
@@ -128,6 +132,7 @@ function App() {
                                     selectedMovieReviews={selectedMovieReviews}
                                     recommendedMovies={recommendedMovies}
                                     onGo={() => goToList(showLikedOnly)}
+                                    onSelectMovie={goToDetail}
                                     likedIds={likedIds}
                                     toggleLiked={toggleLiked}
                                 />

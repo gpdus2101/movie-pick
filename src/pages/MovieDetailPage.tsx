@@ -12,6 +12,7 @@ type MovieDetailPageProps = {
     selectedMovieReviews: Review[];
     recommendedMovies: Movie[];
     onGo: () => void;
+    onSelectMovie: (id: number) => void;
     likedIds: number[];
     toggleLiked: (id: number) => void;
 };
@@ -23,10 +24,15 @@ function MovieDetailPage({
     selectedMovieReviews,
     recommendedMovies,
     onGo,
+    onSelectMovie,
     likedIds,
     toggleLiked,
 }: MovieDetailPageProps) {
     const isLiked = likedIds.includes(selectedMovie.id);
+    // 지금 보고 있는 영화는 추천 목록에서 제외
+    const otherRecommendedMovies = recommendedMovies.filter(
+        (movie) => movie.id !== selectedMovie.id
+    );
 
     return (
         <>
@@ -46,7 +52,10 @@ function MovieDetailPage({
             <Synopsis movie={selectedMovie} />
             <CastList movie={selectedMovie} />
             <ReviewList reviews={selectedMovieReviews} />
-            <RecommendedMovies movies={recommendedMovies} />
+            <RecommendedMovies
+                movies={otherRecommendedMovies}
+                onSelectMovie={onSelectMovie}
+            />
         </>
     );
 }
